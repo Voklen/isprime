@@ -29,11 +29,11 @@ fn get_address() -> String {
 
 #[get("/api/isprime/{number}")]
 async fn is_prime_endpoint(num_string: web::Path<String>) -> impl Responder {
-    let any_num: i32 = match num_string.parse() {
+    let any_num: i64 = match num_string.parse() {
         Ok(any_num) => any_num,
         Err(_) => return r#"{"error": "This operation isn't prime for success"}"#.to_owned(),
     };
-    let num = match u32::try_from(any_num) {
+    let num = match u64::try_from(any_num) {
         Ok(num) => num,
         Err(_) => {
             return r#"{"error": "Negative number. Please upgrade to isPrime API Premium or Enterprise for support"}"#.to_owned()
@@ -44,7 +44,7 @@ async fn is_prime_endpoint(num_string: web::Path<String>) -> impl Responder {
 }
 
 /// Test whether a number is prime. Checks every odd number up to `sqrt(n)`.
-fn is_prime(x: u32) -> bool {
+fn is_prime(x: u64) -> bool {
     // If even, it is not prime
     if x % 2 == 0 {
         return false;
